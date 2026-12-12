@@ -29,7 +29,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigasi Utama">
-        <a href="#tentang">Tentang Warung</a>
+        <a href="#cara-pesan">Cara Pesan</a>
         <a href="#saos">Dressing Celup</a>
         <a href="#menu">Daftar Menu</a>
         <a href="#info-warung">Info Antar FST</a>
@@ -48,10 +48,10 @@
     <section class="hero" id="tentang">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="status-pill">
-            <span class="dot-live" aria-hidden="true"></span>
-            <span>Kantin Ambam • Khusus Antar Gedung FST (Lantai 1–8)</span>
-          </div>
+         <div class="status-pill" id="open-status">
+  <span class="dot-live" aria-hidden="true"></span>
+  <span id="open-status-text">Kantin Ambam • Khusus Antar Gedung FST (Lantai 1–8)</span>
+</div>
           <h1>
             Kenalan Sama <span class="highlight">Kantin Ambam</span>,
             Nasi Chicken Celup &amp; Menu Kenyang Mahasiswa!
@@ -113,7 +113,53 @@
         </div>
       </div>
     </section>
+     <!-- Strip dressing berjalan -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
 
+<!-- Cara Pesan -->
+<section class="section section-steps" id="cara-pesan">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">CARA PESAN</span>
+        <h2>Dari Kelas ke Kenyang dalam 4 Langkah</h2>
+      </div>
+      <p class="section-subtitle">
+        Nggak perlu turun tangga atau antre. Pesan dari HP, makanan
+        diantar langsung ke lantai tempat kamu kuliah.
+      </p>
+    </div>
+
+    <ol class="steps-grid">
+      <li class="step-card">
+        <span class="step-num">01</span>
+        <div class="step-icon" aria-hidden="true">🍗</div>
+        <h3>Pilih Menu</h3>
+        <p>Celup, Pok-Pok, Nugget, atau Nasi Gila — semua pakai nasi putih hangat.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-num">02</span>
+        <div class="step-icon" aria-hidden="true">🥣</div>
+        <h3>Racik Dressing</h3>
+        <p>Khusus Chicken Celup: pilih 1 dressing atau mix 2 dressing sekaligus.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-num">03</span>
+        <div class="step-icon" aria-hidden="true">🏛️</div>
+        <h3>Pilih Lantai</h3>
+        <p>Tentukan lantai FST tujuanmu (Lt. 1–8) dan patokan ruangan.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-num">04</span>
+        <div class="step-icon" aria-hidden="true">📱</div>
+        <h3>Bayar &amp; Tunggu</h3>
+        <p>Scan QRIS di web, transfer, atau bayar tunai saat kurir datang.</p>
+      </li>
+    </ol>
+  </div>
+</section>
     <!-- Dressing Explanation & Showcase (No Prices, Only for Nasi Chicken Celup) -->
     <section class="section section-sauces" id="saos">
       <div class="container">
