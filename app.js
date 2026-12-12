@@ -226,7 +226,34 @@
     const introSauceGrid = document.getElementById("intro-sauce-grid");
     const introMenuGrid = document.getElementById("intro-menu-grid");
     const categoryTabs = document.querySelectorAll(".tab-btn");
+    const marqueeTrack = document.getElementById("marquee-track");
+    const openStatus = document.getElementById("open-status");
+    const openStatusText = document.getElementById("open-status-text");
     let activeCategory = "all";
+    // Status buka/tutup (Senin–Sabtu 08.00–20.00 WIB)
+if (openStatus && openStatusText) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Jakarta",
+    weekday: "short",
+    hour: "numeric",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+  const weekday = parts.find((p) => p.type === "weekday")?.value;
+  const hour = Number(parts.find((p) => p.type === "hour")?.value);
+  const isOpen = weekday !== "Sun" && hour >= 8 && hour < 20;
+  openStatus.classList.toggle("is-closed", !isOpen);
+  openStatusText.textContent = isOpen
+    ? "Buka sekarang • Antar ke Gedung FST Lt. 1–8"
+    : "Sedang tutup • Buka Senin–Jumat 08.00 WIB";
+}
+
+// Strip dressing berjalan
+if (marqueeTrack) {
+  const chips = SAUCES.map(
+    (s) => `<span class="marquee-chip">${s.emoji} ${escapeHtml(s.name)}</span>`
+  ).join("");
+  marqueeTrack.innerHTML = chips + chips;
+}
 
     if (introSauceGrid) {
       introSauceGrid.innerHTML = SAUCES.map(
