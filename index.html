@@ -3,336 +3,320 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kantin Ambam — Warung Ayam &amp; Nasi Kampus</title>
+  <title>Titip Dong — Titip Makanan Favorit, Diantar ke Kampus</title>
   <meta
     name="description"
-    content="Kenali Kantin Ambam, warung ayam dan nasi favorit mahasiswa. Tersedia Nasi Chicken Celup dengan 9 pilihan dressing (bisa 1 atau 2 macam), Nasi Chicken Pok-Pok, Nasi Nugget, dan Nasi Gila."
+    content="Titip Dong: pilih resto favoritmu di sekitar kampus, pesan lewat web, dan makanan diantar langsung. Sudah tersedia Kantin Ambam."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg: #fffbf5;
+      --surface: #ffffff;
+      --surface-alt: #fff4e8;
+      --text: #1f1712;
+      --text-muted: #66584d;
+      --border: #eadccf;
+      --primary: #e84a27;
+      --primary-hover: #cf3b1a;
+      --primary-soft: #ffece6;
+      --accent: #f59e0b;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 14px rgba(31, 23, 18, 0.06);
+      --shadow-md: 0 12px 30px rgba(31, 23, 18, 0.09);
+      --shadow-lg: 0 24px 50px rgba(31, 23, 18, 0.14);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Fraunces", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    [hidden] { display: none !important; }
+    .container { width: min(1160px, calc(100% - 2rem)); margin-inline: auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      border: 1.5px solid transparent; border-radius: 999px;
+      padding: 0.65rem 1.25rem; font-weight: 700; font-size: 0.94rem; cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(232, 74, 39, 0.25); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-sm { padding: 0.45rem 0.95rem; font-size: 0.85rem; }
+    .btn-lg { padding: 0.85rem 1.5rem; font-size: 1rem; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 251, 245, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-size: 1.35rem;
+      box-shadow: 0 6px 14px rgba(232, 74, 39, 0.25);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text strong { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand-text small { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-links a { font-weight: 600; font-size: 0.92rem; color: var(--text-muted); transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 0 3.25rem;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 80%, rgba(232, 74, 39, 0.1), transparent 36%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center; }
+    .eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; color: var(--primary); margin-bottom: 0.35rem; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      line-height: 1.1; margin: 0 0 1rem; letter-spacing: -0.02em;
+    }
+    .hero h1 .highlight { color: var(--primary); }
+    .hero-desc { font-size: 1.04rem; color: var(--text-muted); margin: 0 0 1.5rem; max-width: 52ch; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    .hero-card {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      background: var(--surface-alt); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+      aspect-ratio: 4 / 3.3;
+    }
+    .hero-card img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-card-fallback {
+      position: absolute; inset: 0; display: grid; place-items: center; font-size: 5rem;
+      background: linear-gradient(135deg, #fff3e4, #ffe7d1); z-index: 0;
+    }
+    .hero-card img { position: relative; z-index: 1; }
+    .hero-tag {
+      position: absolute; left: 1rem; bottom: 1rem; right: 1rem; z-index: 2;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 0.8rem 1rem; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .hero-tag span { display: block; font-size: 0.73rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.03em; }
+    .hero-tag strong { font-size: 0.96rem; }
+
+    /* Sections */
+    .section { padding: 3.5rem 0; }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+    .section-header h2 { font-family: var(--font-display); font-size: clamp(1.55rem, 2.8vw, 2.2rem); margin: 0; line-height: 1.2; }
+    .section-subtitle { max-width: 44ch; margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+    .search-box {
+      display: flex; align-items: center; gap: 0.5rem; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 999px; padding: 0.5rem 1rem; min-width: 270px;
+    }
+    .search-box:focus-within { border-color: var(--primary); }
+    .search-box input { border: none; outline: none; background: transparent; width: 100%; font-size: 0.9rem; color: var(--text); }
+
+    /* Resto cards */
+    .resto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+    .resto-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .resto-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .resto-thumb { position: relative; aspect-ratio: 16 / 9; background: var(--surface-alt); overflow: hidden; }
+    .resto-thumb img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+    .resto-thumb-fallback {
+      position: absolute; inset: 0; display: grid; place-items: center; font-size: 3.5rem;
+      background: linear-gradient(135deg, #fff3e4, #ffe7d1);
+    }
+    .resto-status {
+      position: absolute; top: 0.7rem; left: 0.7rem; z-index: 2;
+      font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: var(--success-soft); color: var(--success);
+    }
+    .resto-status.is-closed { background: #f3f4f6; color: #6b7280; }
+    .resto-body { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; flex: 1; gap: 0.5rem; }
+    .resto-body h3 { margin: 0; font-size: 1.15rem; }
+    .resto-body p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+    .resto-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .meta-chip {
+      font-size: 0.75rem; font-weight: 600; padding: 0.18rem 0.6rem; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .resto-actions { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 0.5rem; }
+    .resto-actions .btn { flex: 1; }
+
+    .resto-card.is-soon { border-style: dashed; box-shadow: none; }
+    .resto-card.is-soon:hover { transform: none; box-shadow: none; }
+    .resto-card.is-soon .resto-thumb-fallback { background: var(--surface-alt); filter: grayscale(0.4); }
+
+    .empty-state { text-align: center; padding: 2.5rem 1rem; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-md); }
+
+    /* Steps */
+    .section-steps { background: var(--surface); border-block: 1px solid var(--border); }
+    .steps-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .step-card { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+    .step-num {
+      position: absolute; top: 1rem; right: 1.1rem; font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 800; color: var(--primary-soft); line-height: 1;
+      -webkit-text-stroke: 1px rgba(232, 74, 39, 0.35);
+    }
+    .step-icon {
+      width: 48px; height: 48px; border-radius: 14px; background: var(--surface-alt);
+      border: 1px solid var(--border); display: grid; place-items: center; font-size: 1.45rem; margin-bottom: 0.85rem;
+    }
+    .step-card h3 { margin: 0 0 0.3rem; font-size: 1.02rem; }
+    .step-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Footer */
+    .footer { border-top: 1px solid var(--border); padding: 1.75rem 0; background: var(--surface); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-inner p { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .search-box { min-width: 100%; }
+      .section-header { align-items: stretch; }
+    }
+  </style>
 </head>
-<body data-page="intro">
-  <!-- Header / Navigation -->
+<body>
   <header class="navbar" id="top">
     <div class="container navbar-inner">
-      <a href="#top" class="brand" aria-label="Beranda Kantin Ambam">
-        <span class="brand-icon" aria-hidden="true">🐥</span>
+      <a href="#top" class="brand" aria-label="Beranda Titip Dong">
+        <span class="brand-icon" aria-hidden="true">🛍️</span>
         <span class="brand-text">
-          <strong>Kantin Ambam</strong>
-          <small>Warung Ayam &amp; Nasi Kampus</small>
+          <strong>Titip Dong</strong>
+          <small>Titip makanan, diantar ke kampus</small>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Navigasi Utama">
-        <a href="#cara-pesan">Cara Pesan</a>
-        <a href="#saos">Dressing Celup</a>
-        <a href="#menu">Daftar Menu</a>
-        <a href="#info-warung">Info Antar FST</a>
+        <a href="#resto">Pilih Resto</a>
+        <a href="#cara-kerja">Cara Kerja</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="pesan.html" class="btn btn-primary btn-sm">
-          Pesan Sekarang →
-        </a>
-      </div>
+      <a href="#resto" class="btn btn-primary btn-sm">Mulai Titip →</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero / Introduction Section (No Prices) -->
-    <section class="hero" id="tentang">
+    <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-         <div class="status-pill" id="open-status">
-  <span class="dot-live" aria-hidden="true"></span>
-  <span id="open-status-text">Kantin Ambam • Khusus Antar Gedung FST (Lantai 1–8)</span>
-</div>
-          <h1>
-            Kenalan Sama <span class="highlight">Kantin Ambam</span>,
-            Nasi Chicken Celup &amp; Menu Kenyang Mahasiswa!
-          </h1>
+        <div>
+          <span class="eyebrow">TITIP DONG</span>
+          <h1>Lapar tapi <span class="highlight">mager?</span> Titip aja, nanti diantar.</h1>
           <p class="hero-desc">
-            <strong>Kantin Ambam</strong> hadir khusus untuk kamu yang lapar di
-            sela kuliah atau lagi mager turun dari gedung. Menu andalan kami
-            <strong>Nasi Chicken Celup</strong> bisa kamu pilih dengan
-            <strong>1 macam</strong> atau <strong>2 macam dressing</strong>
-            sekaligus—plus tersedia <em>Nasi Chicken Pok-Pok</em>,
-            <em>Nasi Nugget</em>, dan <em>Nasi Gila</em>!
+            Pilih resto favoritmu, atur pesanan lewat web, dan makanan diantar
+            langsung ke tempatmu. Cukup beberapa klik, tanpa antre.
           </p>
-
           <div class="hero-cta">
-            <a href="pesan.html" class="btn btn-primary btn-lg">
-              Mulai Pesan Makanan →
-            </a>
-            <a href="#saos" class="btn btn-outline btn-lg">
-              Lihat 9 Pilihan Dressing
-            </a>
-          </div>
-
-          <div class="hero-metrics" aria-label="Ringkasan Kantin Ambam">
-            <div class="metric-item">
-              <strong>5 Menu Utama</strong>
-              <span>Celup, Pok-Pok, Nugget, Gila</span>
-            </div>
-            <div class="metric-divider" aria-hidden="true"></div>
-            <div class="metric-item">
-              <strong>9 Dressing</strong>
-              <span>Khusus Nasi Chicken Celup</span>
-            </div>
-            <div class="metric-divider" aria-hidden="true"></div>
-            <div class="metric-item">
-              <strong>Antar FST</strong>
-              <span>Langsung ke Lantai 1–8</span>
-            </div>
+            <a href="#resto" class="btn btn-primary btn-lg">Lihat Pilihan Resto →</a>
+            <a href="#cara-kerja" class="btn btn-outline btn-lg">Cara Kerja</a>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-card">
-            <div class="hero-badge-top">🐥 Menu Andalan Kantin Ambam</div>
-            <img
-              src="assets/hero-ayam-2saos.jpg"
-              alt="Nasi Chicken Celup Kantin Ambam dengan pilihan 1 atau 2 macam dressing"
-              class="hero-image"
-            />
-            <div class="hero-floating-card">
-              <div>
-                <span class="mini-tag">Khusus Nasi Chicken Celup</span>
-                <strong>Pilih 1 atau 2 Dressing — Foto Berubah Langsung!</strong>
-              </div>
-              <a href="pesan.html" class="btn btn-primary btn-sm">
-                Pesan Sekarang
-              </a>
+        <div class="hero-card">
+          <div class="hero-card-fallback" aria-hidden="true">🍗</div>
+          <img
+            src="assets/hero-ayam-2saos.jpg"
+            alt="Nasi Chicken Celup dari Kantin Ambam"
+            onerror="this.remove()"
+          />
+          <div class="hero-tag">
+            <div>
+              <span>Resto pertama</span>
+              <strong>Kantin Ambam sudah buka pesanan</strong>
             </div>
+            <a href="pesan.html" class="btn btn-primary btn-sm">Pesan</a>
           </div>
         </div>
       </div>
     </section>
-     <!-- Strip dressing berjalan -->
-<div class="marquee-strip" aria-hidden="true">
-  <div class="marquee-track" id="marquee-track"></div>
-</div>
 
-<!-- Cara Pesan -->
-<section class="section section-steps" id="cara-pesan">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="eyebrow">CARA PESAN</span>
-        <h2>Dari Kelas ke Kenyang dalam 4 Langkah</h2>
-      </div>
-      <p class="section-subtitle">
-        Nggak perlu turun tangga atau antre. Pesan dari HP, makanan
-        diantar langsung ke lantai tempat kamu kuliah.
-      </p>
-    </div>
-
-    <ol class="steps-grid">
-      <li class="step-card">
-        <span class="step-num">01</span>
-        <div class="step-icon" aria-hidden="true">🍗</div>
-        <h3>Pilih Menu</h3>
-        <p>Celup, Pok-Pok, Nugget, atau Nasi Gila — semua pakai nasi putih hangat.</p>
-      </li>
-      <li class="step-card">
-        <span class="step-num">02</span>
-        <div class="step-icon" aria-hidden="true">🥣</div>
-        <h3>Racik Dressing</h3>
-        <p>Khusus Chicken Celup: pilih 1 dressing atau mix 2 dressing sekaligus.</p>
-      </li>
-      <li class="step-card">
-        <span class="step-num">03</span>
-        <div class="step-icon" aria-hidden="true">🏛️</div>
-        <h3>Pilih Lantai</h3>
-        <p>Tentukan lantai FST tujuanmu (Lt. 1–8) dan patokan ruangan.</p>
-      </li>
-      <li class="step-card">
-        <span class="step-num">04</span>
-        <div class="step-icon" aria-hidden="true">📱</div>
-        <h3>Bayar &amp; Tunggu</h3>
-        <p>Scan QRIS di web, transfer, atau bayar tunai saat kurir datang.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-    <!-- Dressing Explanation & Showcase (No Prices, Only for Nasi Chicken Celup) -->
-    <section class="section section-sauces" id="saos">
+    <section class="section" id="resto">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="eyebrow">KHUSUS MENU NASI CHICKEN CELUP</span>
-            <h2>9 Pilihan Dressing — Bisa 1 Macam atau Mix 2 Macam</h2>
+            <span class="eyebrow">PILIH RESTO</span>
+            <h2>Mau Titip ke Mana Hari Ini?</h2>
           </div>
-          <p class="section-subtitle">
-            Topping dressing hanya tersedia untuk menu <strong>Nasi Chicken Celup</strong>
-            (Paha Bawah/Atas, Dada, atau Sayap). Menu lainnya disajikan sesuai
-            resep khas warung tanpa dressing tambahan.
-          </p>
+          <label class="search-box" aria-label="Cari resto">
+            <span aria-hidden="true">🔍</span>
+            <input type="search" id="resto-search" placeholder="Cari resto atau menu..." autocomplete="off" />
+          </label>
         </div>
 
-        <div class="mode-cards">
-          <article class="mode-card">
-            <div class="mode-icon">1️⃣</div>
-            <div class="mode-body">
-              <div class="mode-title-row">
-                <h3>1 Macam Dressing</h3>
-                <span class="price-tag tag-free">Rasa Tunggal</span>
-              </div>
-              <p>
-                Nasi Chicken Celup dicelup/disiram penuh dengan satu pilihan
-                dressing favoritmu dari 9 varian yang tersedia.
-              </p>
-            </div>
-          </article>
-
-          <article class="mode-card mode-card-featured">
-            <div class="mode-icon">2️⃣</div>
-            <div class="mode-body">
-              <div class="mode-title-row">
-                <h3>2 Macam Dressing (Mix)</h3>
-                <span class="price-tag tag-accent">Kombinasi Dual Rasa</span>
-              </div>
-              <p>
-                Padukan 2 varian dressing sekaligus pada Nasi Chicken Celup—bisa
-                disiram <strong>Half-Half</strong> di atas ayam atau
-                <strong>Pisah di Cup</strong>!
-              </p>
-            </div>
-          </article>
+        <div class="resto-grid" id="resto-grid">
+          <!-- Diisi oleh script di bawah -->
         </div>
 
-        <!-- 9 Dressing Variants Showcase (Info Only, No Prices) -->
-        <div class="sauce-showcase-grid" id="intro-sauce-grid">
-          <!-- Populated by app.js -->
+        <div class="empty-state" id="resto-empty" hidden>
+          <p>Resto yang kamu cari belum ada. Coba kata kunci lain ya!</p>
         </div>
       </div>
     </section>
 
-    <!-- Menu Showcase Section (Info Only, No Prices) -->
-    <section class="section section-menu" id="menu">
+    <section class="section section-steps" id="cara-kerja">
       <div class="container">
-        <div class="section-header menu-header">
+        <div class="section-header">
           <div>
-            <span class="eyebrow">DAFTAR MENU KANTIN AMBAM</span>
-            <h2>Ada Menu Apa Saja di Kantin Ambam?</h2>
-          </div>
-          <p class="section-subtitle">
-            Semua menu disajikan hangat dengan nasi putih pulen—pas untuk
-            makan siang di sela jadwal kuliah.
-          </p>
-        </div>
-
-        <div class="category-tabs" role="tablist" aria-label="Kategori Menu">
-          <button type="button" class="tab-btn active" data-category="all" role="tab" aria-selected="true">
-            Semua Menu
-          </button>
-          <button type="button" class="tab-btn" data-category="celup" role="tab" aria-selected="false">
-            🍗 Nasi Chicken Celup (Pakai Dressing)
-          </button>
-          <button type="button" class="tab-btn" data-category="lainnya" role="tab" aria-selected="false">
-            🍛 Menu Tanpa Dressing
-          </button>
-        </div>
-
-        <div class="menu-grid" id="intro-menu-grid">
-          <!-- Populated by app.js without prices -->
-        </div>
-      </div>
-    </section>
-    <!-- FAQ -->
-<section class="section section-faq" id="faq">
-  <div class="container faq-layout">
-    <div class="faq-intro">
-      <span class="eyebrow">PERTANYAAN UMUM</span>
-      <h2>Masih Bingung? Cek Dulu di Sini</h2>
-      <p class="section-subtitle">
-        Pertanyaan lain bisa langsung ditanyakan ke WhatsApp warung di
-        <strong>0812-3456-7890</strong>.
-      </p>
-    </div>
-
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>Menu apa saja yang bisa pakai dressing?</summary>
-        <p>
-          Dressing hanya untuk <strong>Nasi Chicken Celup</strong> (Paha
-          Bawah, Paha Atas, Dada, atau Sayap). Pok-Pok, Nugget, dan Nasi
-          Gila disajikan sesuai resep warung tanpa dressing tambahan.
-        </p>
-      </details>
-      <details class="faq-item">
-        <summary>Apa bedanya Siram Half-Half dan Pisah di Cup?</summary>
-        <p>
-          <strong>Half-Half</strong> artinya kedua dressing disiram di atas
-          ayam, setengah kiri dan setengah kanan.
-          <strong>Pisah di Cup</strong> artinya ayam tetap renyah polos dan
-          kedua dressing ditaruh di cup terpisah untuk dicocol sendiri.
-        </p>
-      </details>
-      <details class="faq-item">
-        <summary>Bisa diantar ke gedung selain FST?</summary>
-        <p>
-          Untuk saat ini pengantaran online khusus Gedung Fakultas Sains dan
-          Teknologi, Lantai 1 sampai Lantai 8. Kamu bisa menambahkan detail
-          ruang, lab, atau patokan saat checkout.
-        </p>
-      </details>
-      <details class="faq-item">
-        <summary>Metode pembayaran apa saja yang tersedia?</summary>
-        <p>
-          QRIS (scan langsung dari layar), transfer bank / e-wallet, atau
-          tunai saat pesanan diantar (COD).
-        </p>
-      </details>
-      <details class="faq-item">
-        <summary>Kapan Kantin Ambam buka?</summary>
-        <p>Senin – Sabtu, pukul 08.00 – 20.00 WIB. Minggu libur.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-    <!-- Delivery & CTA Info Section -->
-    <section class="section section-info" id="info-warung">
-      <div class="container">
-        <div class="info-banner">
-          <div class="info-grid">
-            <div class="info-block">
-              <span class="eyebrow">KHUSUS PENGANTARAN GEDUNG FST</span>
-              <h2>Mager Turun dari Gedung? Kantin Ambam Siap Antar ke Lantaimu!</h2>
-              <p>
-                Layanan pemesanan online <strong>Kantin Ambam</strong> khusus
-                mengantarkan makanan ke mahasiswa di
-                <strong>Gedung Fakultas Sains dan Teknologi</strong> (Lantai 1
-                hingga Lantai 8). Pilih menumu di halaman pemesanan, pilih
-                lantai tujuan, lalu bayar langsung lewat QRIS di web!
-              </p>
-              <div class="mt-md">
-                <a href="pesan.html" class="btn btn-primary btn-lg">
-                  Lanjut ke Halaman Pemesanan →
-                </a>
-              </div>
-            </div>
-            <div class="info-cards">
-              <div class="info-mini-card">
-                <strong>🏛️ Khusus Gedung Sains &amp; Teknologi</strong>
-                <span>Pengantaran langsung ke ruangan atau selasar dari Lantai 1 sampai Lantai 8</span>
-              </div>
-              <div class="info-mini-card">
-                <strong>📸 Foto Chicken Celup Berubah Tiap Pilih Dressing</strong>
-                <span>Lihat tampilan foto Nasi Chicken Celup berganti langsung saat pilih 1 atau 2 dressing</span>
-              </div>
-              <div class="info-mini-card">
-                <strong>📱 Pembayaran QRIS Langsung di Web</strong>
-                <span>Scan QRIS langsung dari layar web, atau pilih Tunai (COD) &amp; Transfer</span>
-              </div>
-            </div>
+            <span class="eyebrow">CARA KERJA</span>
+            <h2>Titip Makanan dalam 3 Langkah</h2>
           </div>
         </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <div class="step-icon" aria-hidden="true">🏪</div>
+            <h3>Pilih Resto</h3>
+            <p>Pilih resto yang tersedia di daftar, lalu buka halaman pemesanannya.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <div class="step-icon" aria-hidden="true">🍱</div>
+            <h3>Atur Pesanan</h3>
+            <p>Pilih menu, sesuaikan pilihan seperti dressing atau porsi, lalu tentukan tujuan antar.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <div class="step-icon" aria-hidden="true">📱</div>
+            <h3>Bayar &amp; Tunggu</h3>
+            <p>Bayar sesuai metode yang tersedia di resto, lalu tunggu makananmu diantar.</p>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
@@ -340,23 +324,130 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>Kantin Ambam — Warung Ayam &amp; Nasi Kampus</strong>
-        <p>Nasi Chicken Celup (9 pilihan dressing), Pok-Pok, Nugget, dan Nasi Gila.</p>
+        <strong>Titip Dong</strong>
+        <p>Platform titip makanan dari resto favorit di sekitar kampus.</p>
       </div>
-      <div class="footer-meta">
-        <span>Jam Buka: Senin – Sabtu, 08.00 – 20.00 WIB</span>
-        <span>WhatsApp Warung: 0812-3456-7890</span>
-      </div>
+      <p>Mau restomu ikut bergabung? Hubungi admin Titip Dong.</p>
     </div>
   </footer>
-    <!-- Tombol Pesan yang menempel di HP -->
-<div class="mobile-cart-bar intro-cta-bar">
-  <div class="mobile-cart-info">
-    <strong>Lapar di sela kuliah?</strong>
-    <span>Antar ke FST Lt. 1–8</span>
-  </div>
-  <a href="pesan.html" class="btn btn-primary btn-sm">Pesan Sekarang</a>
-</div>
-  <script src="app.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // =====================================================================
+      // DAFTAR RESTO — untuk menambah resto baru, cukup tambah 1 objek di sini
+      // =====================================================================
+      const RESTOS = [
+        {
+          id: "kantin-ambam",
+          name: "Kantin Ambam",
+          emoji: "🐥",
+          image: "assets/hero-ayam-2saos.jpg",
+          desc: "Warung ayam & nasi kampus. Nasi Chicken Celup dengan 9 pilihan dressing, plus Pok-Pok, Nugget, dan Nasi Gila.",
+          tags: ["Ayam", "Nasi", "Dressing 1–2 macam"],
+          area: "Antar ke Gedung FST Lt. 1–8",
+          // Jam buka: hari (0=Minggu ... 6=Sabtu), jam buka, jam tutup (WIB)
+          openDays: [1, 2, 3, 4, 5, 6],
+          openHour: 8,
+          closeHour: 20,
+          infoUrl: "kantin-ambam.html",
+          orderUrl: "pesan.html",
+          active: true
+        },
+        {
+          id: "segera-hadir",
+          name: "Resto Berikutnya",
+          emoji: "🍽️",
+          desc: "Resto lain sedang disiapkan. Segera hadir di Titip Dong.",
+          tags: ["Segera hadir"],
+          area: "",
+          active: false
+        }
+      ];
+
+      const grid = document.getElementById("resto-grid");
+      const emptyBox = document.getElementById("resto-empty");
+      const searchInput = document.getElementById("resto-search");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Cek buka/tutup berdasarkan waktu WIB
+      function isOpenNow(resto) {
+        if (!resto.openDays) return false;
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Jakarta",
+          weekday: "short",
+          hour: "numeric",
+          hourCycle: "h23"
+        }).formatToParts(new Date());
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const day = dayMap[parts.find((p) => p.type === "weekday")?.value];
+        const hour = Number(parts.find((p) => p.type === "hour")?.value);
+        return resto.openDays.includes(day) && hour >= resto.openHour && hour < resto.closeHour;
+      }
+
+      function renderRestos() {
+        const query = searchInput.value.trim().toLowerCase();
+        const list = RESTOS.filter((r) => {
+          if (!query) return true;
+          return (
+            r.name.toLowerCase().includes(query) ||
+            r.desc.toLowerCase().includes(query) ||
+            r.tags.some((t) => t.toLowerCase().includes(query))
+          );
+        });
+
+        emptyBox.hidden = list.length > 0;
+
+        grid.innerHTML = list
+          .map((r) => {
+            const open = r.active && isOpenNow(r);
+            const statusHtml = r.active
+              ? `<span class="resto-status ${open ? "" : "is-closed"}">${open ? "Buka sekarang" : "Sedang tutup"}</span>`
+              : `<span class="resto-status is-closed">Segera hadir</span>`;
+
+            const imgHtml = r.image
+              ? `<img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.name)}" loading="lazy" onerror="this.remove()" />`
+              : "";
+
+            const chips = r.tags.map((t) => `<span class="meta-chip">${escapeHtml(t)}</span>`).join("");
+            const areaChip = r.area ? `<span class="meta-chip">📍 ${escapeHtml(r.area)}</span>` : "";
+
+            const actions = r.active
+              ? `<a href="${escapeHtml(r.infoUrl)}" class="btn btn-outline btn-sm">Lihat Info</a>
+                 <a href="${escapeHtml(r.orderUrl)}" class="btn btn-primary btn-sm">Pesan →</a>`
+              : "";
+
+            return `
+              <article class="resto-card ${r.active ? "" : "is-soon"}">
+                <div class="resto-thumb">
+                  <div class="resto-thumb-fallback" aria-hidden="true">${r.emoji}</div>
+                  ${imgHtml}
+                  ${statusHtml}
+                </div>
+                <div class="resto-body">
+                  <h3>${escapeHtml(r.name)}</h3>
+                  <p>${escapeHtml(r.desc)}</p>
+                  <div class="resto-meta">${chips}${areaChip}</div>
+                  ${actions ? `<div class="resto-actions">${actions}</div>` : ""}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      searchInput.addEventListener("input", renderRestos);
+      renderRestos();
+    })();
+  </script>
 </body>
 </html>
